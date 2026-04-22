@@ -1,0 +1,25 @@
+---
+- name: Mettre a jour les paquets RedHat
+  ansible.builtin.dnf:
+    name: "*"
+    state: latest
+
+- name: Installer git
+  ansible.builtin.dnf:
+    name: git
+    state: present
+
+
+- name: Telecharger le script NodeSource RedHat
+  ansible.builtin.get_url:
+    url: "{{ quiz_nodesource_rpm_url }}"
+    dest: "{{ quiz_nodesource_script }}"
+    mode: "0755"
+
+- name: Executer le script NodeSource RedHat
+  ansible.builtin.command: bash "{{ quiz_nodesource_script }}"
+
+- name: Installer nodejs
+  ansible.builtin.dnf:
+    name: nodejs
+    state: present

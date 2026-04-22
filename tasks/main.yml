@@ -1,0 +1,37 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for roles/ansible-role-ezzat
+
+- name: Inclure les taches Debian
+  ansible.builtin.include_tasks: debian.yml
+  when: ansible_os_family == "Debian"
+
+- name: Inclure les taches RedHat
+  ansible.builtin.include_tasks: redhat.yml
+  when: ansible_os_family == "RedHat"
+
+- name: Cloner le depot quiz-ansible
+  ansible.builtin.git:
+    repo: "{{ quiz_repo_url }}"
+    dest: "{{ quiz_install_dir }}"
+
+- name: Installer les dependances npm
+  ansible.builtin.command: npm install
+  args:
+    chdir: "{{ quiz_install_dir }}"
+
+- name: Compiler l'application
+  ansible.builtin.command: npm run build
+  args:
+    chdir: "{{ quiz_install_dir }}"
+
+- name: Installer serve globalement
+  ansible.builtin.command: npm install -g serve
+
+- name: Lancer l'application en tache de fond
+  ansible.builtin.shell: serve -s {{ quiz_install_dir }}/dist -l {{ quiz_port }}
+  async: 3600
+  poll: 0
+  changed_when: false
+
+

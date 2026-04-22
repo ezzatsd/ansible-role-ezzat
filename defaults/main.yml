@@ -1,0 +1,11 @@
+---
+# defaults file for roles/ansible-role-ezzat
+
+quiz_repo_url: https://gitlab.com/ftutorials-labs/quiz-ansible.git
+quiz_install_dir: /opt/quiz-ansible
+quiz_nodesource_rpm_url: https://rpm.nodesource.com/setup_23.x
+quiz_nodesource_deb_url: https://deb.nodesource.com/setup_23.x
+quiz_nodesource_script: /tmp/setup_nodejs.sh
+quiz_port: 3000
+quiz_log_file: /tmp/quiz-ansible.log
+
